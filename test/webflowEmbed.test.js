@@ -31,6 +31,7 @@ test('Webflow drafter embed forwards the acquisition contract', () => {
       'er_source',
       'er_referrer_host',
       'er_landing_path',
+      'bv',
     ]) {
       assert.match(script, new RegExp(field), `${file} should forward ${field}`)
     }

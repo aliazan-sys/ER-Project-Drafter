@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getMarketplaceSuggestions } from '../lib/api.js'
+import { websiteDrafterUrl } from '../lib/bubbleConfig.js'
 
 export default function AiDrafterPage() {
   const queryValue = new URLSearchParams(window.location.search).get('q')?.trim()
@@ -40,7 +41,7 @@ export default function AiDrafterPage() {
     const initialPrompt = prompt.trim()
     if (!initialPrompt) return
 
-    const destination = new URL('https://www.equalreach.io/project-drafter-equalreach')
+    const destination = websiteDrafterUrl()
     destination.searchParams.set('initial_prompt', initialPrompt)
 
     // Same-origin fallback for hosts that have not installed the query-forwarding

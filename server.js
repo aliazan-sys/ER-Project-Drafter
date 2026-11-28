@@ -137,7 +137,8 @@ app.post('/api/draft', async (req, res) => {
       if (!bubbleUserId || !bubbleProjectId) {
         return res.status(400).json({ error: 'Platform drafts require Bubble user ID (u) and project ID (p).' })
       }
-      if (!(await verifyProjectOwnership(bubbleUserId, bubbleProjectId))) {
+      const branch = req.get('X-Bubble-Branch') || ''
+      if (!(await verifyProjectOwnership(bubbleUserId, bubbleProjectId, { branch }))) {
         return res.status(403).json({ error: 'This user does not own the requested project.' })
       }
     }
@@ -182,7 +183,8 @@ async function authorizePlatformConversation(req, res) {
     res.status(400).json({ error: 'Both Bubble user ID (u) and project ID (p) are required.' })
     return null
   }
-  if (!(await verifyProjectOwnership(bubbleUserId, bubbleProjectId))) {
+  const branch = req.get('X-Bubble-Branch') || ''
+  if (!(await verifyProjectOwnership(bubbleUserId, bubbleProjectId, { branch }))) {
     res.status(403).json({ error: 'This user does not own the requested project.' })
     return null
   }
@@ -241,7 +243,7 @@ app.post('/api/platform-conversation', async (req, res) => {
           return res.status(400).json({ error: 'Bubble workflow payload does not match the authorized project and conversation.' })
         }
         try {
-          await callBubbleDraftWorkflow(payload)
+          await callBubbleDraftWorkflow(payload, { branch: req.get('X-Bubble-Branch') || '' })
           await recordPlatformSync({
             conversationId,
             bubbleUserId: auth.bubbleUserId,

@@ -100,6 +100,9 @@
           setParam('er_source', attribution.source);
           setParam('er_referrer_host', attribution.referrerHost);
           setParam('er_landing_path', attribution.landingPath);
+          // Bubble development branch to target (e.g. ?bv=version-83k77).
+          // Only the staging drafter honours it; production always uses live.
+          setParam('bv', pageParams.get('bv'));
           if (changed) f.src = url.toString();
         } catch (_) {}
       });

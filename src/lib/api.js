@@ -7,6 +7,7 @@ import {
   BUBBLE_ORG_SIZE_VALUES,
 } from '../../shared/orgProfile.js'
 import {
+  BUBBLE_BRANCH,
   BUBBLE_WORKFLOW_BASE_URL,
   bubbleAppUrl,
   bubbleWorkflowUrl,
@@ -24,8 +25,11 @@ export function getVisitorId() {
   return id
 }
 
+// Tells our server which Bubble development branch to call (staging only).
+const branchHeader = () => (BUBBLE_BRANCH ? { 'X-Bubble-Branch': BUBBLE_BRANCH } : {})
+
 function jsonHeaders() {
-  return { 'Content-Type': 'application/json', 'X-Visitor-ID': getVisitorId() }
+  return { 'Content-Type': 'application/json', 'X-Visitor-ID': getVisitorId(), ...branchHeader() }
 }
 
 // One conversational turn. Returns { reply, readyToDraft }.
@@ -75,7 +79,7 @@ export async function fetchPlatformConversation({ u, p, id = '' }) {
   const query = new URLSearchParams({ u, p })
   if (id) query.set('id', id)
   const res = await fetch(`/api/platform-conversation?${query}`, {
-    headers: { 'X-Visitor-ID': getVisitorId() },
+    headers: { 'X-Visitor-ID': getVisitorId(), ...branchHeader() },
   })
   if (res.status === 404) return null
   const data = await res.json().catch(() => ({}))

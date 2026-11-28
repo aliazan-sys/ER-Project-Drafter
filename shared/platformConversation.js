@@ -1,4 +1,4 @@
-import { resolveBubbleWorkflowBaseUrl } from '../src/lib/bubbleConfig.js'
+import { resolveServerWorkflowBaseUrl } from '../src/lib/bubbleConfig.js'
 
 const MAX_BUBBLE_ID_LENGTH = 255
 
@@ -11,9 +11,14 @@ export function ownershipResponseAuthorized(value) {
   return authorized === true || String(authorized || '').toLowerCase() === 'yes'
 }
 
-export async function callBubbleDraftWorkflow(payload) {
-  const environment = process.env.VITE_BUBBLE_APP_ENV || 'live'
-  const baseUrl = resolveBubbleWorkflowBaseUrl(environment)
+// `branch` is the Bubble development branch the request came from (the
+// X-Bubble-Branch header). Only a development deployment honours it.
+function workflowBaseUrl(branch) {
+  return resolveServerWorkflowBaseUrl(process.env.VITE_BUBBLE_APP_ENV || 'live', branch)
+}
+
+export async function callBubbleDraftWorkflow(payload, { branch = '' } = {}) {
+  const baseUrl = workflowBaseUrl(branch)
   const res = await fetch(`${baseUrl}/webhook-draft-project_internal`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -30,13 +35,12 @@ export async function callBubbleDraftWorkflow(payload) {
   }
 }
 
-export async function verifyProjectOwnership(userIdValue, projectIdValue) {
+export async function verifyProjectOwnership(userIdValue, projectIdValue, { branch = '' } = {}) {
   const userId = normalizeBubbleId(userIdValue)
   const projectId = normalizeBubbleId(projectIdValue)
   if (!userId || !projectId) return false
 
-  const environment = process.env.VITE_BUBBLE_APP_ENV || 'live'
-  const baseUrl = resolveBubbleWorkflowBaseUrl(environment)
+  const baseUrl = workflowBaseUrl(branch)
   const res = await fetch(`${baseUrl}/project_ownership_verification`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

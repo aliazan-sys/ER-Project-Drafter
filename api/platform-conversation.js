@@ -27,7 +27,8 @@ export default async function handler(req, res) {
     if (!bubbleUserId || !bubbleProjectId) {
       return res.status(400).json({ error: 'Both Bubble user ID (u) and project ID (p) are required.' })
     }
-    if (!(await verifyProjectOwnership(bubbleUserId, bubbleProjectId))) {
+    const branch = String(req.headers['x-bubble-branch'] || '')
+    if (!(await verifyProjectOwnership(bubbleUserId, bubbleProjectId, { branch }))) {
       return res.status(403).json({ error: 'This user does not own the requested project.' })
     }
 
@@ -70,7 +71,7 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Bubble workflow payload does not match the authorized project and conversation.' })
       }
       try {
-        await callBubbleDraftWorkflow(payload)
+        await callBubbleDraftWorkflow(payload, { branch })
         await recordPlatformSync({ conversationId, bubbleUserId, bubbleProjectId, ok: true })
         return res.status(200).json({ ok: true })
       } catch (err) {

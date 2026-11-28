@@ -5,13 +5,17 @@
      Current User's unique id :formatted as URL
   3. Replace CURRENT_PROJECT_UNIQUE_ID_URL_ENCODED with:
      Current Page Project's unique id :formatted as URL
-  4. In Bubble's responsive editor, make the HTML element stretch to the full
+  4. Replace BUBBLE_WEBSITE_HOME_URL_URL_ENCODED with:
+     Website home URL :formatted as URL
+     On a development branch this tells the staging drafter which branch to
+     send redirects and workflow calls to. Live ignores it.
+  5. In Bubble's responsive editor, make the HTML element stretch to the full
      available height of its parent group. Do not give it a fixed 900px height.
 -->
 <div style="width:100%;height:100%;min-height:0;margin:0;padding:0;overflow:hidden;">
   <iframe
     title="EqualReach AI Platform Drafter"
-    src="https://er-project-drafter.vercel.app/?embed=platform&amp;u=CURRENT_USER_UNIQUE_ID_URL_ENCODED&amp;p=CURRENT_PROJECT_UNIQUE_ID_URL_ENCODED"
+    src="https://er-project-drafter.vercel.app/?embed=platform&amp;u=CURRENT_USER_UNIQUE_ID_URL_ENCODED&amp;p=CURRENT_PROJECT_UNIQUE_ID_URL_ENCODED&amp;bubble_home=BUBBLE_WEBSITE_HOME_URL_URL_ENCODED"
     style="display:block;width:100%;height:100%;margin:0;padding:0;border:0;"
     scrolling="no"
     loading="eager"

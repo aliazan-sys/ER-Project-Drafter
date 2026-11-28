@@ -23,7 +23,8 @@ export default async function handler(req, res) {
       if (!bubbleUserId || !bubbleProjectId) {
         return res.status(400).json({ error: 'Platform drafts require Bubble user ID (u) and project ID (p).' })
       }
-      if (!(await verifyProjectOwnership(bubbleUserId, bubbleProjectId))) {
+      const branch = String(req.headers['x-bubble-branch'] || '')
+      if (!(await verifyProjectOwnership(bubbleUserId, bubbleProjectId, { branch }))) {
         return res.status(403).json({ error: 'This user does not own the requested project.' })
       }
     }
