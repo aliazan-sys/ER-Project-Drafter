@@ -8,10 +8,15 @@ export const HEARD_ABOUT_OPTIONS = [
   { display: 'AI recommendation', value: 'ai', openText: false },
   { display: 'Referred by a friend or colleague', value: 'referral', openText: false },
   { display: 'Article, podcast, or media feature', value: 'article', openText: false },
-  { display: 'Social media', value: 'social_media', openText: true, detailPlaceholder: '(which platform?)' },
+  { display: 'Across social media', value: 'social_media', openText: true, detailPlaceholder: '(which platform?)' },
   { display: 'EqualReach team', value: 'er_team', openText: true, detailPlaceholder: '(who?)' },
   { display: 'Partner organization', value: 'partner_organization', openText: true, detailPlaceholder: '(which one?)' },
   { display: 'Event or conference', value: 'event', openText: true, detailPlaceholder: '(which one?)' },
+  { display: 'Linkedin', value: 'linkedin', openText: false },
+  { display: 'Instagram', value: 'insta', openText: false },
+  { display: 'Tiktok', value: 'tiktok', openText: false },
+  { display: 'YouTube', value: 'youtube', openText: false },
+  { display: 'X/Twitter', value: 'x', openText: false },
   { display: 'Other', value: 'other', openText: true, detailPlaceholder: 'Enter "other" source' },
 ]
 
